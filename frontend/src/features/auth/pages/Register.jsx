@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import "../style/register.scss"
+import "../style/Register.scss"
 import FormGroup from '../components/FormGroup'
 import { Link } from 'react-router'
 import { useAuth } from '../hooks/useAuth'
