@@ -6,7 +6,7 @@ const id3 = require("node-id3")
 async function uploadSong(req, res) {
 
     const songBuffer = req.file.buffer
-    const { mood } = req.body
+    const { mood } = req.body   
 
     const tags = id3.read(songBuffer)
 
@@ -41,13 +41,13 @@ async function getSong(req, res) {
 
     const { mood } = req.query
 
-    const song = await songModel.findOne({
+    const songs = await songModel.find({
         mood,
     })
 
     res.status(200).json({
         message: "song fetched successfully.",
-        song,
+        song: songs,
     })
 
 }
