@@ -4,6 +4,12 @@ const jwt = require("jsonwebtoken");
 const blacklistModel = require("../models/blacklist.model")
 const redis = require("../config/cache")
 
+const cookieOptions = {
+    httpOnly: true,
+    secure: true,        // required for SameSite=None, and required on https (Render/Vercel are https)
+    sameSite: "none",    // required because frontend (vercel.app) and backend (onrender.com) are different domains
+}
+
 async function registerUser(req, res) {
     const { username, email, password } = req.body;
 
@@ -39,7 +45,7 @@ async function registerUser(req, res) {
         }
     )
 
-    res.cookie("token", token)
+    res.cookie("token", token, cookieOptions)
 
     return res.status(201).json({
         message: "User registered successfully",
@@ -88,7 +94,7 @@ async function loginUser(req, res) {
         }
     )
 
-    res.cookie("token", token)
+    res.cookie("token", token, cookieOptions)
 
     return res.status(200).json({
         message: "User logged in successfully",
@@ -113,7 +119,7 @@ async function logoutUser(req, res) {
 
     const token = req.cookies.token
 
-    res.clearCookie("token")
+    res.clearCookie("token", cookieOptions)
 
     await redis.set(token, Date.now().toString(), "EX", 60 * 60)
 
